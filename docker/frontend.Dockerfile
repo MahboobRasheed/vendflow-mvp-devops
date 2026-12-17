@@ -7,6 +7,7 @@ COPY src/frontend/ ./
 ARG APP_VERSION=dev
 ENV VITE_APP_VERSION=$APP_VERSION
 RUN npm run build
+
 # ---- runtime stage: unprivileged nginx (non-root, port 8080) serving the static files ----
 FROM nginxinc/nginx-unprivileged:1.30-alpine3.24
 USER root
