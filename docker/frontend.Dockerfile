@@ -8,7 +8,10 @@ ARG APP_VERSION=dev
 ENV VITE_APP_VERSION=$APP_VERSION
 RUN npm run build
 # ---- runtime stage: unprivileged nginx (non-root, port 8080) serving the static files ----
-FROM nginxinc/nginx-unprivileged:1.27-alpine
+FROM nginxinc/nginx-unprivileged:1.30-alpine3.24
+USER root
+RUN apk upgrade --no-cache
+USER 101
 COPY docker/nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
 ENV ORIGIN_VERIFY="" \
