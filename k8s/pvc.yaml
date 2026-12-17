@@ -1,0 +1,11 @@
+# Uploaded tender documents. k3s' default "local-path" class is ReadWriteOnce: both backend pods run on the single node.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mvp-media
+  namespace: mvp
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 2Gi

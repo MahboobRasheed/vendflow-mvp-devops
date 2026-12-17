@@ -1,0 +1,81 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: mvp
+spec:
+  type: ClusterIP            # internal only; reached through the frontend's nginx
+  selector:
+    app: backend
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: mvp
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0      # a new pod must be Ready before an old one stops: zero-downtime releases
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: /metrics
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+        - name: backend
+          image: mvp-backend          # replaced with ghcr.io/<owner>/mvp-backend:<sha> by kustomize
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef: { name: mvp-config }
+            - configMapRef: { name: mvp-env }
+            - secretRef: { name: mvp-secrets }
+          readinessProbe:
+            httpGet:
+              path: /api/health/
+              port: 8000
+              httpHeaders:                 # kubelet probes use the pod IP as Host; Django only accepts known hosts
+                - { name: Host, value: localhost }
+                - { name: X-Forwarded-Proto, value: https }
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /api/health/
+              port: 8000
+              httpHeaders:                 # kubelet probes use the pod IP as Host; Django only accepts known hosts
+                - { name: Host, value: localhost }
+                - { name: X-Forwarded-Proto, value: https }
+            initialDelaySeconds: 15
+            periodSeconds: 15
+            failureThreshold: 4
+          resources:
+            requests: { cpu: 100m, memory: 160Mi }
+            limits: { memory: 384Mi }
+          volumeMounts:
+            - name: media
+              mountPath: /app/media
+      volumes:
+        - name: media
+          persistentVolumeClaim:
+            claimName: mvp-media

@@ -1,0 +1,33 @@
+# Deploys the observability stack:   kubectl kustomize monitoring | kubectl apply -f -
+# Config files in config/ and dashboards/ become ConfigMaps (name suffix = content hash, so pods restart when they change).
+# Also needed in the "monitoring" namespace, created by scripts/deploy-k8s.sh from AWS SSM (never stored in git):
+#   Secret grafana-admin (key admin-password) and ConfigMap grafana-env (key GRAFANA_ROOT_URL).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: monitoring
+resources:
+  - manifests/prometheus.yaml
+  - manifests/node-exporter.yaml
+  - manifests/loki.yaml
+  - manifests/promtail.yaml
+  - manifests/grafana.yaml
+configMapGenerator:
+  - name: prometheus-config
+    files:
+      - prometheus.yml=config/prometheus.yml
+      - rules.yml=config/rules.yml
+  - name: loki-config
+    files:
+      - loki.yaml=config/loki.yaml
+  - name: promtail-config
+    files:
+      - promtail.yaml=config/promtail.yaml
+  - name: grafana-datasources
+    files:
+      - datasources.yaml=config/grafana-datasources.yaml
+  - name: grafana-dashboards-provider
+    files:
+      - dashboards.yaml=config/grafana-dashboards-provider.yaml
+  - name: grafana-dashboards
+    files:
+      - mvp.json=dashboards/mvp.json

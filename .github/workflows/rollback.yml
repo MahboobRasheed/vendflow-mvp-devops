@@ -1,0 +1,35 @@
+name: Rollback
+
+# Manual: redeploy any earlier commit whose images are still in GHCR (all tags are kept).
+on:
+  workflow_dispatch:
+    inputs:
+      commit_sha:
+        description: Full 40-character commit SHA to roll back to
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cicd-refs/heads/main
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit_sha }}
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - uses: ./.github/actions/ssm-deploy
+        with:
+          sha: ${{ inputs.commit_sha }}
+          app-url: ${{ vars.APP_URL }}

@@ -1,0 +1,17 @@
+# k3s ships the Traefik ingress controller (node port 80). CloudFront forwards HTTPS traffic here.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mvp
+  namespace: mvp
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  number: 80

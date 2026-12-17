@@ -1,0 +1,17 @@
+# Build context is the repository root: keep it small and free of secrets.
+.git
+.github
+.env
+.env.*
+!.env.example
+**/.env
+**/__pycache__
+**/*.pyc
+**/node_modules
+**/dist
+k8s
+monitoring
+terraform
+docs
+scripts
+*.md

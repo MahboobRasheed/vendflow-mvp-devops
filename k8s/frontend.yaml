@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: mvp
+spec:
+  type: ClusterIP            # exposed publicly through the Ingress
+  selector:
+    app: frontend
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: mvp
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+        - name: frontend
+          image: mvp-frontend
+          ports:
+            - containerPort: 8080
+          env:
+            - name: FORWARDED_PROTO
+              value: "https"
+            - name: DNS_RESOLVER
+              value: "10.43.0.10"      # k3s cluster DNS
+            - name: BACKEND_UPSTREAM
+              value: "http://backend.mvp.svc.cluster.local:8000"
+            - name: GRAFANA_UPSTREAM
+              value: "http://grafana.monitoring.svc.cluster.local:3000"
+            - name: ORIGIN_VERIFY
+              valueFrom: { secretKeyRef: { name: mvp-secrets, key: ORIGIN_VERIFY } }
+          readinessProbe:
+            httpGet: { path: /nginx-health, port: 8080 }
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /nginx-health, port: 8080 }
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 20m, memory: 32Mi }
+            limits: { memory: 128Mi }

@@ -1,0 +1,27 @@
+# Database migration, run by scripts/deploy-k8s.sh BEFORE the new pods start (placeholders are substituted with sed).
+# A separate Job (not an init container) so two replicas never migrate at the same time. If it fails, the release stops
+# and the old pods keep serving.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate-__TAG__
+  namespace: mvp
+  labels:
+    app: migrate
+spec:
+  backoffLimit: 1
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app: migrate
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: __IMAGE__
+          command: ["python", "manage.py", "migrate", "--noinput"]
+          envFrom:
+            - configMapRef: { name: mvp-config }
+            - configMapRef: { name: mvp-env }
+            - secretRef: { name: mvp-secrets }

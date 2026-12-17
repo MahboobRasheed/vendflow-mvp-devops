@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (git-ignored) and edit.
+region      = "us-east-1"
+github_repo = "YOUR-GITHUB-USER/devops-mvp"   # owner/name of your PUBLIC repository
+alert_email = "you@example.com"
+# instance_type = "c7i-flex.large"            # 4 GB; or "m7i-flex.large" (8 GB)
+# enable_budget = true

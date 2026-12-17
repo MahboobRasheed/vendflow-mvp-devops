@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" font-family="Inter,Segoe UI,Arial,sans-serif">
+<defs><marker id="a1d4ed8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker><marker id="a0f766e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker><marker id="ab45309" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker><marker id="a7c3aed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker><marker id="abe123c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#be123c"/></marker><marker id="a15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+<rect width="1600" height="980" fill="#f8fafc"/>
+<text x="30" y="40" font-size="24" font-weight="700" fill="#0f172a">VendFlow MVP - End-to-end DevOps architecture</text>
+<text x="30" y="64" font-size="13" fill="#475569">GitHub -> CI/CD pipeline -> GitHub Container Registry -> Kubernetes (k3s on AWS EC2) -> Prometheus / Loki / Grafana</text>
+<rect x="30" y="110" width="170" height="60" rx="9" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+<text x="115.0" y="137.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Developer</text>
+<text x="115.0" y="155.0" text-anchor="middle" font-size="12" fill="#475569">feature branch + Pull Request</text>
+<rect x="30" y="230" width="170" height="70" rx="9" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+<text x="115.0" y="262.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">GitHub repository</text>
+<text x="115.0" y="280.0" text-anchor="middle" font-size="12" fill="#475569">main protected, PR reviews</text>
+<path d="M115,170 L115,230" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#a1d4ed8)"/>
+<text x="125" y="205" text-anchor="start" font-size="12" font-weight="600" fill="#1d4ed8">git push</text>
+<path d="M200,265 L240,265" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#a1d4ed8)"/>
+<rect x="240" y="100" width="430" height="360" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="254" y="124" font-size="14" font-weight="700" fill="#1d4ed8">GitHub Actions: .github/workflows/cicd.yml</text>
+<rect x="262" y="130" width="386" height="44" rx="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="455.0" y="157.0" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">1 Lint  |  ruff, ESLint</text>
+<rect x="262" y="184" width="386" height="44" rx="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="455.0" y="211.0" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">2 Test  |  Django + PostgreSQL, React</text>
+<rect x="262" y="238" width="386" height="44" rx="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="455.0" y="265.0" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">3 Build  |  Docker multi-stage x2</text>
+<rect x="262" y="292" width="386" height="44" rx="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="455.0" y="319.0" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">4 Scan  |  Trivy + gitleaks</text>
+<rect x="262" y="346" width="386" height="44" rx="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="455.0" y="373.0" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">5 Push  |  GHCR :latest + :sha</text>
+<rect x="262" y="400" width="386" height="44" rx="9" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="455.0" y="427.0" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">6 Deploy  |  OIDC + SSM Run Command</text>
+<rect x="240" y="490" width="430" height="60" rx="9" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="455.0" y="517.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">GitHub Container Registry (ghcr.io)</text>
+<text x="455.0" y="535.0" text-anchor="middle" font-size="12" fill="#475569">mvp-backend, mvp-frontend</text>
+<path d="M455,460 L455,490" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#ab45309)"/>
+<text x="470" y="479" text-anchor="start" font-size="12" font-weight="600" fill="#b45309">docker push</text>
+<rect x="240" y="600" width="430" height="56" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="455.0" y="625.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">AWS Systems Manager - Run Command</text>
+<text x="455.0" y="643.0" text-anchor="middle" font-size="12" fill="#475569">no SSH port, no stored AWS keys (GitHub OIDC)</text>
+<rect x="240" y="700" width="430" height="56" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="455.0" y="725.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">AWS SSM Parameter Store</text>
+<text x="455.0" y="743.0" text-anchor="middle" font-size="12" fill="#475569">SecureString secrets, never in git</text>
+<path d="M240,430 L205,430 L205,628 L240,628" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#a15803d)"/>
+<text x="120" y="520" text-anchor="start" font-size="12" font-weight="600" fill="#15803d">deploy</text>
+<rect x="1130" y="100" width="200" height="56" rx="9" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+<text x="1230.0" y="125.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Evaluator / users</text>
+<text x="1230.0" y="143.0" text-anchor="middle" font-size="12" fill="#475569">browser</text>
+<rect x="1130" y="195" width="200" height="56" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="1230.0" y="220.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">CloudFront</text>
+<text x="1230.0" y="238.0" text-anchor="middle" font-size="12" fill="#475569">free HTTPS *.cloudfront.net</text>
+<path d="M1230,156 L1230,195" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#a7c3aed)"/>
+<text x="1245" y="181" text-anchor="start" font-size="12" font-weight="600" fill="#7c3aed">HTTPS</text>
+<rect x="720" y="300" width="860" height="640" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="734" y="324" font-size="14" font-weight="700" fill="#0f766e">AWS EC2 (Free Plan credits): single-node Kubernetes (k3s)</text>
+<rect x="1010" y="340" width="200" height="44" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+<text x="1110.0" y="367.0" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Traefik Ingress :80</text>
+<path d="M1230,251 L1230,320 L1210,355" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#a7c3aed)"/>
+<text x="1245" y="300" text-anchor="start" font-size="12" font-weight="600" fill="#7c3aed">HTTP + secret header</text>
+<rect x="740" y="410" width="420" height="230" rx="14" fill="#fff" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="754" y="434" font-size="14" font-weight="700" fill="#0f766e">namespace: mvp</text>
+<rect x="760" y="445" width="180" height="52" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+<text x="850.0" y="468.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">frontend x2</text>
+<text x="850.0" y="486.0" text-anchor="middle" font-size="12" fill="#475569">nginx + React</text>
+<rect x="960" y="445" width="180" height="52" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+<text x="1050.0" y="468.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">backend x2</text>
+<text x="1050.0" y="486.0" text-anchor="middle" font-size="12" fill="#475569">Django + gunicorn, /metrics</text>
+<rect x="760" y="545" width="180" height="52" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+<text x="850.0" y="568.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">ConfigMaps + Secrets</text>
+<text x="850.0" y="586.0" text-anchor="middle" font-size="12" fill="#475569">generated from SSM</text>
+<rect x="960" y="545" width="180" height="52" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+<text x="1050.0" y="568.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">PostgreSQL</text>
+<text x="1050.0" y="586.0" text-anchor="middle" font-size="12" fill="#475569">StatefulSet, PVC, ClusterIP</text>
+<path d="M1050,384 L1050,420 L850,420 L850,445" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#a0f766e)"/>
+<path d="M940,471 L960,471" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#a0f766e)"/>
+<text x="950" y="462" text-anchor="middle" font-size="12" font-weight="600" fill="#0f766e">/api</text>
+<path d="M1050,497 L1050,545" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#a0f766e)"/>
+<rect x="740" y="660" width="820" height="260" rx="14" fill="#fff" stroke="#be123c" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="754" y="684" font-size="14" font-weight="700" fill="#be123c">namespace: monitoring</text>
+<rect x="760" y="720" width="180" height="52" rx="9" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+<text x="850.0" y="743.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Prometheus</text>
+<text x="850.0" y="761.0" text-anchor="middle" font-size="12" fill="#475569">metrics + 5xx alert rule</text>
+<rect x="980" y="720" width="180" height="52" rx="9" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+<text x="1070.0" y="743.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Loki</text>
+<text x="1070.0" y="761.0" text-anchor="middle" font-size="12" fill="#475569">log storage</text>
+<rect x="1250" y="720" width="280" height="52" rx="9" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+<text x="1390.0" y="743.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Grafana  (/grafana/)</text>
+<text x="1390.0" y="761.0" text-anchor="middle" font-size="12" fill="#475569">rate, P95/P99, 5xx, CPU, logs</text>
+<rect x="760" y="815" width="180" height="52" rx="9" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+<text x="850.0" y="838.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">node-exporter</text>
+<text x="850.0" y="856.0" text-anchor="middle" font-size="12" fill="#475569">node CPU / memory</text>
+<rect x="980" y="815" width="180" height="52" rx="9" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+<text x="1070.0" y="838.0" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Promtail (DaemonSet)</text>
+<text x="1070.0" y="856.0" text-anchor="middle" font-size="12" fill="#475569">pod stdout / stderr</text>
+<path d="M850,815 L850,772" fill="none" stroke="#be123c" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#abe123c)"/>
+<text x="862" y="800" text-anchor="start" font-size="12" font-weight="600" fill="#be123c">scrape</text>
+<path d="M1070,815 L1070,772" fill="none" stroke="#be123c" stroke-width="2.2" marker-end="url(#abe123c)"/>
+<text x="1082" y="800" text-anchor="start" font-size="12" font-weight="600" fill="#be123c">push logs</text>
+<path d="M1250,746 L1160,746" fill="none" stroke="#be123c" stroke-width="2.2" marker-end="url(#abe123c)"/>
+<path d="M1390,720 L1390,700 L850,700 L850,720" fill="none" stroke="#be123c" stroke-width="2.2" marker-end="url(#abe123c)"/>
+<text x="1120" y="694" text-anchor="middle" font-size="12" font-weight="600" fill="#be123c">Grafana queries Prometheus + Loki</text>
+<path d="M930,720 L930,640" fill="none" stroke="#be123c" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#abe123c)"/>
+<text x="942" y="686" text-anchor="start" font-size="12" font-weight="600" fill="#be123c">scrapes backend /metrics</text>
+<path d="M670,628 L740,590" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#a15803d)"/>
+<text x="705" y="640" text-anchor="middle" font-size="12" font-weight="600" fill="#15803d">deploy.sh (commit SHA)</text>
+<path d="M670,728 L715,728 L715,572 L740,572" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#a15803d)"/>
+<text x="610" y="778" text-anchor="start" font-size="12" font-weight="600" fill="#15803d">config + secrets</text>
+<path d="M670,520 L705,520 L705,470 L740,470" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#ab45309)"/>
+<text x="706" y="538" text-anchor="start" font-size="12" font-weight="600" fill="#b45309">pull images</text>
+<text x="30" y="965" font-size="12" fill="#64748b">Live verification: edit VERSION -> PR merged to main -> pipeline -> rolling update (maxUnavailable 0) -> UI footer and /api/health/ show the new version.</text>
+</svg>
