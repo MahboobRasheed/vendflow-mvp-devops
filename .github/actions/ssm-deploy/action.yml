@@ -54,12 +54,34 @@ runs:
         set -euo pipefail
         EXPECTED="$(head -n1 VERSION | tr -d '\r')"
         echo "Expecting live version: $EXPECTED"
+
         for i in $(seq 1 18); do
           api=$(curl -fsS -m 10 "$APP_URL/api/health/" || true)
           ui=$(curl -fsS -m 10 "$APP_URL/" || true)
-          if echo "$api" | grep -q '"status":"ok"' && echo "$api" | grep -qF "\"version\":\"$EXPECTED\"" && echo "$ui" | grep -qF "App Version: $EXPECTED"; then
-            echo "LIVE: API and UI both show '$EXPECTED' at $APP_URL"; exit 0
+
+          js_path=$(printf '%s' "$ui" | grep -oE '<script[^>]+src="[^"]+"' | head -n1 | sed -E 's/.*src="([^"]+)".*/\1/' || true)
+
+          js=""
+          if [[ -n "$js_path" ]]; then
+            if [[ "$js_path" == /* ]]; then
+              js_url="${APP_URL%/}${js_path}"
+            else
+              js_url="${APP_URL%/}/$js_path"
+            fi
+            js=$(curl -fsS -m 10 "$js_url" || true)
           fi
-          echo "Waiting for the new version (attempt $i/18): $api"; sleep 10
+
+          if echo "$api" | grep -q '"status":"ok"' \
+            && echo "$api" | grep -qF "\"version\":\"$EXPECTED\"" \
+            && echo "$js" | grep -qF "App Version:" \
+            && echo "$js" | grep -qF "$EXPECTED"; then
+            echo "LIVE: API and UI both show '$EXPECTED' at $APP_URL"
+            exit 0
+          fi
+
+          echo "Waiting for the new version (attempt $i/18): $api"
+          sleep 10
         done
-        echo "Live verification FAILED: $APP_URL did not show '$EXPECTED'"; exit 1
+
+        echo "Live verification FAILED: $APP_URL did not show '$EXPECTED'"
+        exit 1
